@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوصلة الدمج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, clear professional guidance for general-education teachers
+   IDEA: a compass poster — eight points, each one a category of learners
+   PICTURE: a large clickable compass rose; each point opens its card
+   COLOUR and TYPE: MoE teal dominant, classroom orange support, sun yellow accent; Tajawal
+   LAYOUT: tabs (awareness / questions), compass + reading card side by side, stacked on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7ef,#0d2a2e);--card:light-dark(#ffffff,#123a3f);--ink:light-dark(#10363b,#eef7f6);
+ --muted:light-dark(#4f6b6e,#a9c6c4);--teal:light-dark(#0f7480,#3cc3c9);--deep:#08454d;--orange:#f07f23;--sun:#ffc94a;--line:light-dark(#e3ddd0,#24525a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Tajawal",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:var(--deep);color:#fff;padding:22px max(5vw,16px) 0;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--orange);border-radius:50%;opacity:.18}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800}
+.brand h1 span{color:var(--sun)}
+.who{display:flex;flex-wrap:wrap;gap:8px 10px;margin:12px 0 4px;position:relative;z-index:1}
+.who span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px 7px;font-size:15px;font-weight:700;color:#fff}
+.who b{color:var(--sun);font-weight:800}
+.sub{margin:6px 0 16px;color:#cfe8e6;font-size:17px;max-width:62ch}
+.tabs{display:flex;gap:6px;position:relative;z-index:1}
+.tabs a{padding:12px 22px;border-radius:16px 16px 0 0;color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.1);min-height:44px}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:auto}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.compass{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:auto}
+.compass svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;width:25%;transform:translate(50%,-50%);background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 8px;text-align:center;font-weight:700;font-size:clamp(13px,1.6vw,16px);line-height:1.3;box-shadow:0 6px 16px rgba(8,69,77,.12);transition:transform .2s,border-color .2s,background .2s;min-height:44px}
+.pt:hover,.pt:focus-visible{transform:translate(50%,-50%) scale(1.06);border-color:var(--orange);outline:none}
+.pt[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
+.pt i{display:block;width:12px;height:12px;border-radius:50%;background:var(--orange);margin:0 auto 6px}
+.pt[aria-pressed=true] i{background:#fff}
+.hub{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--teal);color:#fff;border:6px solid var(--sun);display:grid;place-content:center;text-align:center;font-weight:800;font-size:clamp(14px,1.9vw,19px);line-height:1.25;padding:8px}
+.hub small{display:block;font-weight:500;font-size:.72em;opacity:.9}
+.read{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);box-shadow:0 10px 30px rgba(8,69,77,.08);position:sticky;top:16px}
+.read h2{margin:0 0 4px;font-size:clamp(26px,3.2vw,34px);line-height:1.1;color:var(--teal)}
+.read .lead{color:var(--muted);margin:0 0 14px}
+.read h3{margin:16px 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.read h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--orange)}
+.read h3.b::before{background:var(--teal)}.read h3.c::before{background:var(--sun)}
+.read ul{margin:0;padding-inline-start:20px}.read li{margin:3px 0}
+.hint{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:15px;margin-top:14px}
+.gold{margin-top:28px;background:var(--sun);color:#3a2a00;border-radius:20px;padding:18px 22px;font-weight:700;font-size:18px}
+.cta{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--teal);color:#fff;border-radius:24px;padding:22px 26px}
+.cta p{margin:0;flex:1 1 260px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:14px 26px;border-radius:999px;border:0;min-height:48px}
+.btn.ghost{background:transparent;border:2px solid currentColor}
+.faq{display:grid;gap:12px;margin-top:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--orange);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--ink)}
+.ask{background:var(--deep);color:#fff;border-radius:26px;padding:clamp(22px,3vw,34px);margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.ask h2{margin:0 0 8px;font-size:clamp(28px,3.6vw,40px);line-height:1.1;color:var(--sun)}
+.ask p{margin:0;color:#d4ecea}
+.note{font-size:14px;color:#b9d9d6;margin-top:10px}
+h2.sec{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px;line-height:1.1}
+.rno{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:3px 14px 5px;font-size:14px;font-weight:700;margin-bottom:8px}
+.ref{color:var(--teal);font-weight:700;font-size:14px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.src li{margin:6px 0}
+.gen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.g b{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:0 10px 2px;font-size:15px;direction:ltr}
+.g p{margin:6px 0 0;font-size:16px}
+.refb{padding-top:0}
+.ref-box{border-top:4px solid var(--teal);background:var(--card);border-radius:0 0 20px 20px;padding:18px 22px}
+.ref-box h2{margin:0 0 6px;font-size:22px;color:var(--teal)}
+.ref-box p{margin:0 0 6px}.ref-box .small{font-size:14px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:26px 16px 36px}
+@media(max-width:860px){.grid,.ask{grid-template-columns:minmax(0,1fr)}.read{position:static}}
+@media(max-width:600px){.pt{width:27%;font-size:12.5px;padding:7px 4px}.pt i{display:none}.hub{width:28%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>بوصلة <span>الدمج</span></h1></div>
+  <div class="who"><span>ابتدائية الرونة الثانية للطفولة المبكرة والروضة الملحقة</span><span><b>معلمة صعوبات التعلم:</b> أ/ آلاء الرزقي</span><span><b>مديرة المدرسة:</b> أ/ عالية القرني</span></div>
+  <p class="sub">دليل المعلمة لفهم الطلبة ذوي الإعاقة وتقويمهم وفق القاعدة السابعة من لائحة تقويم الطالب · مبادرة اليوم العالمي لذوي الإعاقة 2026</p>
+  <nav class="tabs" aria-label="أقسام المنصة"><a href="#awareness" id="t-aw">التوعية</a><a href="#questions" id="t-q">الأسئلة والاستفسارات</a></nav>
+</header>
+
+<main>
+<section class="view band" id="awareness">
+  <div class="grid">
+    <div>
+      <div class="compass" id="compass">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--line)" stroke-width=".8" stroke-dasharray="2 2"/>
+          <circle cx="50" cy="50" r="27" fill="none" stroke="var(--line)" stroke-width=".6"/>
+          <polygon points="50,8 53,47 50,50 47,47" fill="var(--orange)" opacity=".85"/>
+          <polygon points="50,92 53,53 50,50 47,53" fill="var(--teal)" opacity=".6"/>
+          <polygon points="8,50 47,47 50,50 47,53" fill="var(--teal)" opacity=".6"/>
+          <polygon points="92,50 53,47 50,50 53,53" fill="var(--teal)" opacity=".6"/>
+        </svg>
+        <div class="hub"><div>9 فئات<small>القاعدة السابعة · اضغطي أي نقطة</small></div></div>
+      </div>
+    </div>
+    <article class="read" id="read" aria-live="polite"></article>
+  </div>
+  <h2 class="sec" style="margin-top:34px">قواعد عامة لجميع الفئات</h2>
+  <p style="color:var(--muted);margin:0 0 12px">من القاعدة السابعة: تقويم الطلاب ذوي الإعاقة، وتشمل جميع طلاب التربية الخاصة في المعاهد وبرامج الدمج.</p>
+  <div class="gen" id="gen"></div>
+  <div class="gold">القاعدة الذهبية: نقيّم ما يعرفه الطالب، لا قدرته على تجاوز إعاقته. المواءمة حق نظامي وليست تساهلًا.</div>
+  <div class="cta"><p>لديكِ سؤال عن طالب في صفك، أو تحتاجين مساعدة في مواءمة اختبار؟</p><a class="btn" href="https://forms.cloud.microsoft/r/A9yxfhUEfG?origin=lprLink" target="_blank" rel="noopener">اسألي واحة التطوير</a></div>
+</section>
+
+<section class="view band" id="questions">
+  <h2 class="sec">الأسئلة والاستفسارات</h2>
+  <p style="color:var(--muted);margin:0 0 14px">أكثر الأسئلة تكرارًا من معلمات التعليم العام، وإجاباتها المختصرة.</p>
+  <div class="faq" id="faq"></div>
+  <div class="ask">
+    <div><h2>اسألي واحة التطوير</h2><p>اكتبي سؤالك عن أي طالب أو موقف صفي، وتصلك الإجابة من معلمة صعوبات التعلم خلال يومي عمل. لا تكتبي اسم الطالب كاملًا.</p></div>
+    <div><a class="btn" id="askBtn" href="#questions">أرسلي سؤالك الآن</a><div class="note" id="askNote">أو زوري «واحة التطوير» في المدرسة.</div></div>
+  </div>
+</section>
+</main>
+<section class="band refb"><div class="ref-box"><h2>المرجع</h2><p>وزارة التعليم، وكالة الوزارة للتعليم العام، الإدارة العامة للتقويم والقبول (1443هـ). <cite>المذكرة التفسيرية والقواعد التنفيذية للائحة تقويم الطالب</cite>، القاعدة السابعة: تقويم الطلاب ذوي الإعاقة، ص 21–25.</p><p class="small">صِيغت البنود بإيجاز وبتصرف يسير، ويُرجع إلى النص الأصلي عند التطبيق. علامات الملاحظة الصفية وإرشادات «ماذا أفعل» إعداد معلمة صعوبات التعلم.</p></div></section>
+<footer>ابتدائية الرونة الثانية للطفولة المبكرة والروضة الملحقة<br><strong>© 2026 جميع الحقوق محفوظة للأستاذة آلاء الرزقي</strong></footer>
+
+<script>
+{
+const ASK_URL="https://forms.cloud.microsoft/r/A9yxfhUEfG?origin=lprLink";
+const cats=[
+ {n:"الإعاقة البصرية",r:"7.1",l:"العوق البصري: كف البصر أو ضعفه الذي يؤثر في التعلم.",
+  s:["يقرّب الكتاب جدًا من عينيه أو يميل برأسه","يخطئ في النقل من السبورة","يفرك عينيه أو يتعب سريعًا من القراءة"],
+  d:["كبّري الخط وارفعي التباين، واقرئي بصوتك ما تكتبينه على السبورة","مقعد قريب وإضاءة جيدة دون انعكاس"],
+  e:[["أساليب التقويم تعتمد أولًا على اللمس والسمع والبقايا البصرية","7.1.1"],["يُختبر بطريقة أو أكثر: برايل، أو شفهيًا، أو بتسجيل الأسئلة والإجابة، أو بقارئ وكاتب مبصر، أو بالعدسات والطباعة المكبرة لضعاف البصر","7.1.2"],["الأسئلة التي فيها خرائط أو رسوم: تتشاور معلمة المادة مع المختص، فإن تعذّر إخراجها تضع البديل المناسب","7.1.5"],["مرونة مع المحوّلين حديثًا من التعليم العام في القراءة والكتابة ببرايل","7.1.7"]]},
+ {n:"الإعاقة السمعية",r:"7.2",l:"العوق السمعي: ضعف السمع أو فقدانه بما يؤثر في فهم الكلام واللغة.",
+  s:["لا يستجيب للنداء من الخلف","يطلب الإعادة كثيرًا ويراقب الشفاه","صوته مرتفع أو نطقه غير واضح"],
+  d:["أجلسيه في المقدمة وواجهيه عند الحديث","اكتبي التعليمات واستعيني بالصور"],
+  e:[["أساليب التقويم تعتمد أولًا على البصر والبقايا السمعية","7.2.1"],["يُقوَّم بطريقة التواصل المناسبة له: قراءة الشفاه، أو الإشارة، أو التواصل الكلي، أو الكتابة، أو الحاسب","7.2.2"],["أسئلة موضوعية مباشرة وواضحة، والابتعاد عن المقالية والمركبة واللفظية","7.2.3"],["لا يُحاسب على التركيب اللغوي ولا على الأخطاء الإملائية والنحوية إلا في اختبار الإملاء","7.2.5"],["لا يتأثر تقويمه بسلامة النطق، ويمكن استبدال الشفهي كتابيًا أو إشاريًا","7.2.6"]]},
+ {n:"الإعاقة الفكرية",r:"7.3",l:"العوق العقلي: بطء في التعلم يشمل أغلب المجالات مع صعوبة في المهارات اليومية.",
+  s:["يحتاج تكرارًا كثيرًا لتثبيت المفهوم","يصعب عليه نقل المهارة إلى موقف جديد","مهارات الاعتماد على النفس أقل من أقرانه"],
+  d:["أمثلة محسوسة وصور، وتعليمة واحدة في كل مرة","ركّزي على المهارات الوظيفية المفيدة يوميًا"],
+  e:[["أساليب التقويم تناسب خصائصه الجسمية والعقلية والنفسية وتعتمد على التكامل الحسي","7.3.1"],["تقويم مستمر بأساليب متنوعة: كتابي، أو شفهي، أو أدائي حركي، أو ملاحظة","7.3.2"],["إن تعذرت استفادته مما يُقدَّم في الصف العادي يُقوَّم تقويمًا يتناسب مع قدراته","7.3.3"]]},
+ {n:"اضطراب التوحد",r:"7.4",l:"اختلاف في التواصل والتفاعل الاجتماعي مع سلوكيات واهتمامات متكررة.",
+  s:["صعوبة في المحادثة وتبادل الأدوار","تمسّك شديد بالروتين وانزعاج من التغيير","حساسية للأصوات أو الإضاءة"],
+  d:["جدول يومي مصوّر وتهيئة قبل أي تغيير","تعليمات مباشرة وقصيرة وركن هادئ"],
+  e:[["أساليب التقويم تناسب خصائصه التواصلية والاجتماعية والسلوكية مع التركيز على التكامل الحسي","7.4.1"],["استخدام وسيلة التواصل المناسبة له: الكتابة، أو القراءة، أو لوحة التواصل","7.4.2"],["يمكن تجزئة محتوى الاختبار إلى فترات قصيرة تناسبه","7.4.3"]]},
+ {n:"الاضطرابات السلوكية والانفعالية",r:"7.5",l:"صعوبة مستمرة في ضبط السلوك أو الانفعال، ومنها ضعف الانتباه وفرط الحركة.",
+  s:["ينتقل بين المهام دون إكمالها","يقاطع ويتحرك كثيرًا","انفعال سريع أو انسحاب"],
+  d:["مهام قصيرة مع فواصل حركية","مقعد بعيد عن النافذة والباب وتعزيز فوري"],
+  e:[["أساليب التقويم تناسب خصائصه السلوكية والانفعالية","7.5.1"],["يوزّع معلم التربية الخاصة محتوى الاختبار على فترات قصيرة تناسب انتباهه","7.5.2"],["يُسمح له بالتوقف والتحرك أثناء الاختبار حسب قدرته على البقاء في المقعد","7.5.3"],["يُسمح له بالاختبار في ركن خاص بعيد عن المشتتات","7.5.4"]]},
+ {n:"الإعاقة الحركية والصحية",r:"7.6",l:"العوق الحركي والبدني والصحي: صعوبة في الحركة أو حالة صحية تؤثر في الحضور والجهد.",
+  s:["صعوبة في الكتابة أو الإمساك بالقلم","تعب سريع أو غياب متكرر لأسباب صحية","صعوبة الوصول إلى بعض الأماكن"],
+  d:["هيّئي المكان والممرات","فترات راحة وأدوات مساعدة"],
+  e:[["له الحق في استخدام الأطراف والأجهزة التعويضية أثناء التقويم","7.6.1"],["يؤدي الاختبار في المكان والزمان المناسبين لظروفه الصحية، ومع زملائه كلما أمكن","7.6.2 · 7.6.3"],["إن لم يستطع الكتابة يجيب شفهيًا، ويكلّف مدير المدرسة من يكتب عنه","7.6.5"],["يُعفى من الاختبار في المواد العملية والرسم الكتابي، ويُختبر في الإملاء بأسئلة تحريرية يجيب عنها شفهيًا","7.6.6 · 7.6.7"]]},
+ {n:"اضطرابات النطق والكلام",r:"7.7",l:"صعوبة في النطق أو طلاقة الكلام أو التعبير.",
+  s:["يبدّل أصواتًا أو يحذفها","تأتأة أو توقف أثناء الكلام","صعوبة في ترتيب الجملة"],
+  d:["امنحيه الوقت ولا تكملي كلامه","انمذجي النطق الصحيح دون تصحيح محرج"],
+  e:[["تُراعى اضطراباته ولا يُقارن بغيره، ولا يُحاسب على الأخطاء الناتجة عنها","7.7.1"],["يمكن استبدال الاختبارات الشفهية بتحريرية إذا دعت الحاجة وفق رأي لجنة التوجيه والإرشاد","7.7.2"],["يمكن الاستعانة بأخصائي اضطرابات التواصل أثناء التقويم","7.7.3"]]},
+ {n:"صعوبات التعلم",r:"7.8",l:"قدرات طبيعية مع تعثّر واضح في القراءة أو الكتابة أو الحساب.",
+  s:["يقرأ ببطء شديد أو يخمّن الكلمات","يعكس الحروف والأرقام بعد الصف الثاني","فجوة بين فهمه الشفهي وأدائه الكتابي"],
+  d:["قسّمي المهمة إلى خطوات قصيرة، وعلّمي بالحواس المتعددة","لا تطلبي القراءة الجهرية المفاجئة"],
+  e:[["تُطبَّق أدوات القياس والتقويم بشكل فردي وتوثَّق في ملف لجنة صعوبات التعلم","7.8.3"],["معلمة صعوبات التعلم تشرف على اختبارات المواد التي يتلقى فيها الخدمة","7.8.4"],["تُقرأ له الأسئلة بصوت عالٍ إذا أشكلت عليه القراءة، ويُقوَّم شفهيًا أو يُكتب عنه إذا صعبت الكتابة","7.8.5"],["إن أثّرت الصعوبة في مواد أخرى كالعلوم والقرآن الكريم، يُقوَّم بالتعاون بين معلمة المادة ومعلمة التربية الخاصة","7.8.5"],["تُجزّأ مادة الحفظ والمواضيع، ويُعطى فترات راحة، ويُركَّز على المفاهيم الأساسية","7.8.5 · 7.8.8"]]},
+ {n:"ذوو الذكاء الحدي",r:"7.9",l:"المستفيدون من برنامج «يسير» التعليمي، يدرسون ضمن الدمج في صفوف التعليم العام.",
+  s:["أداء أقل من أقرانه في أغلب المواد بفارق ثابت","يحتاج وقتًا أطول وتبسيطًا","يتعب من المهام اللفظية الطويلة"],
+  d:["ركّزي على المفاهيم الأساسية وكرّريها","شجّعيه ولا تُظهري نتائجه أمام زملائه"],
+  e:[["يتلقى تعليمه واختباراته مع طلاب التعليم العام بطريقة الدمج، ويمكن تطبيق إجراءات صعوبات التعلم عليه","7.9.1 · 7.9.2"],["في الصفين الأول والثاني تُخفَّض الحدود الدنيا لنسبة الإتقان في كل معيار","7.9.4"],["يُمنح الزمن الكافي، ويمكن تقسيم الاختبار على فترتين في يومين","7.9.8"],["أسئلة موضوعية مباشرة مركّزة على المفاهيم الأساسية","7.9.11 · 7.9.13"],["لا يُظهر المعلم أي نتائج سلبية له أمام زملائه، ويمكن اختباره في مكان مستقل","7.9.18 · 7.9.19"]]}
+];
+const general=[
+ ["7.4","تتميز أدوات التقويم وأساليبه بخصوصيتها وفقًا لاحتياجات كل فئة."],
+ ["7.5","يُعطى الطالب ذو الإعاقة الزمن الكافي الذي يناسب قدراته الكتابية أو القرائية."],
+ ["7.6","يُقوَّم في مكان مناسب، فرديًا أو جماعيًا، وفق احتياجاته."],
+ ["7.7","عند الضرورة لا يُلتزم بمواعيد الاختبارات، بالتنسيق مع إدارة المدرسة."],
+ ["7.8","يمكن تقويمه وفق أسلوب التقويم المستمر حسب قدراته."],
+ ["7.11","لا يُختبر في أكثر من مادة تحريرية في اليوم الواحد."],
+ ["7.13","يمكن تجزئة التقويم أو تقسيم المادة إلى أجزاء صغيرة."],
+ ["7.14","إن لم يستفد مما يُقدَّم في الفصل العام يُقوَّم في محتوى خطته الفردية، ويضع الأسئلة معلم التربية الخاصة بالتنسيق مع معلم المادة."]
+];
+const faq=[
+ ["هل كل طالب متأخر دراسيًا لديه صعوبة تعلم؟","لا. التأخر الدراسي قد يكون بسبب الغياب أو ظروف أسرية أو ضعف التأسيس. صعوبة التعلم تُحدَّد بعد التشخيص المعتمد واستبعاد الأسباب الأخرى."],
+ ["هل المواءمة في الاختبار ظلم لبقية الطلاب؟","لا. القاعدة السابعة تنص على أن أدوات التقويم وأساليبه للطلاب ذوي الإعاقة تتميز بخصوصيتها وفق احتياجات كل فئة، وأن يُعطى الطالب الزمن الكافي (7.4 · 7.5). المواءمة تزيل العائق ولا تغيّر المطلوب."],
+ ["من يضع أسئلة الطالب الذي لا يستفيد من الفصل العادي؟","يُقوَّم في محتوى خطته التعليمية الفردية، ويضع الأسئلة معلم التربية الخاصة بالتنسيق مع معلم المادة (7.14 · 7.8.6)."],
+ ["هل أحاسب الطالب ذا الإعاقة السمعية على الأخطاء الإملائية؟","لا، إلا إذا كان الاختبار يقيس مستوى الإملاء نفسه (7.2.5)."],
+ ["كيف أحيل طالبًا لبرنامج صعوبات التعلم؟","طبّقي دعمًا داخل الصف عدة أسابيع ودوّني ملاحظاتك. إن استمر التعثر، عبّئي نموذج الإحالة وأرفقي عينات من أعماله وسلّميه لمعلمة صعوبات التعلم."],
+ ["ماذا أدوّن في ملاحظاتي عن الطالب؟","السلوك كما رأيتِه، ومتى حدث، وكم مرة، ومثالًا من عمله. تجنبي الأحكام العامة مثل «كسول» أو «لا يركز»."],
+ ["كيف أتصرف عند نوبة غضب أو انسحاب؟","حافظي على هدوء صوتك، وقلّلي الكلام، وأتيحي مكانًا آمنًا. ناقشي الموقف بعد أن يهدأ، وابحثي عمّا سبقه لتتجنبيه لاحقًا."]
+];
+const pos=[...Array(9)].map((_,i)=>{const a=i*40*Math.PI/180;const rx=innerWidth<600?36:40;return[50-rx*Math.sin(a),50-43*Math.cos(a)]});
+const C=document.getElementById('compass'),R=document.getElementById('read');
+cats.forEach((c,i)=>{const b=document.createElement('button');b.className='pt';b.type='button';b.setAttribute('aria-pressed','false');
+ b.style.right=pos[i][0]+'%';b.style.top=pos[i][1]+'%';
+ b.innerHTML='<i></i>';b.append(c.n);b.addEventListener('click',()=>show(i));C.append(b)});
+function li(a){return a.map(x=>'<li>'+x+'</li>').join('')}
+function show(i){const c=cats[i];
+ C.querySelectorAll('.pt').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ R.innerHTML='<div class="rno">القاعدة السابعة · البند '+c.r+'</div><h2>'+c.n+'</h2><p class="lead">'+c.l+'</p><h3>علامات قد تلاحظينها في الصف</h3><ul>'+li(c.s)+'</ul><h3 class="b">ماذا أفعل في الصف؟</h3><ul>'+li(c.d)+'</ul><h3 class="c">كيف أقيّمه؟ وفق القاعدة السابعة</h3><ul class="src">'+c.e.map(x=>'<li>'+x[0]+' <span class="ref">('+x[1]+')</span></li>').join('')+'</ul><div class="hint">العلامات للإرشاد الصفي ولا تعني تشخيصًا. أساليب التقويم مأخوذة من القاعدة السابعة، والأرقام بين القوسين أرقام بنودها.</div>';
+ if(matchMedia('(max-width:860px)').matches)R.scrollIntoView({behavior:'smooth',block:'start'});}
+show(0);
+document.getElementById('gen').innerHTML=general.map(g=>'<div class="g"><b>'+g[0]+'</b><p>'+g[1]+'</p></div>').join('');
+document.getElementById('faq').innerHTML=faq.map((f,i)=>'<details'+(i?'':' open')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+const ab=document.getElementById('askBtn'),an=document.getElementById('askNote');
+if(ASK_URL){ab.href=ASK_URL;ab.target='_blank';ab.rel='noopener'}
+else{ab.addEventListener('click',e=>{e.preventDefault();an.textContent='رابط النموذج يُضاف قريبًا. حتى ذلك الحين، زوري «واحة التطوير» في المدرسة.'})}
+function route(){const h=location.hash==='#questions'?'questions':'awareness';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===h));
+ document.getElementById('t-aw').toggleAttribute('aria-current',h==='awareness');document.getElementById('t-q').toggleAttribute('aria-current',h==='questions');
+ if(h==='awareness')document.getElementById('t-aw').setAttribute('aria-current','page');else document.getElementById('t-q').setAttribute('aria-current','page');}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
